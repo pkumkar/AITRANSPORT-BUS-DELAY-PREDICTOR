@@ -1,15 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI Public Transport Delay Predictor API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: predictions
+    description: Bus delay prediction operations
+  - name: routes
+    description: Bus route operations
+  - name: alerts
+    description: Smart alert operations
+  - name: analytics
+    description: Historical analytics operations
 paths:
   /healthz:
     get:
@@ -24,6 +31,117 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /predictions/live:
+    get:
+      operationId: getLivePredictions
+      tags: [predictions]
+      summary: Get live predictions for all active routes
+      responses:
+        "200":
+          description: Live prediction data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RoutePrediction"
+
+  /predictions/summary:
+    get:
+      operationId: getPredictionSummary
+      tags: [predictions]
+      summary: Get system-wide prediction summary
+      responses:
+        "200":
+          description: Prediction summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionSummary"
+
+  /predictions/timeline:
+    get:
+      operationId: getPredictionTimeline
+      tags: [predictions]
+      summary: Get timeline data for past and future predictions
+      responses:
+        "200":
+          description: Timeline prediction data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimelinePoint"
+
+  /routes:
+    get:
+      operationId: getBusRoutes
+      tags: [routes]
+      summary: Get all bus routes
+      responses:
+        "200":
+          description: List of bus routes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BusRoute"
+
+  /alerts:
+    get:
+      operationId: getAlerts
+      tags: [alerts]
+      summary: Get active smart alerts
+      responses:
+        "200":
+          description: Active alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SmartAlert"
+
+  /analytics/trends:
+    get:
+      operationId: getAnalyticsTrends
+      tags: [analytics]
+      summary: Get historical trend data
+      parameters:
+        - in: query
+          name: routeId
+          schema:
+            type: string
+          description: Filter by route ID
+        - in: query
+          name: days
+          schema:
+            type: number
+          description: Number of days to look back
+      responses:
+        "200":
+          description: Historical trend data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrendData"
+
+  /analytics/accuracy:
+    get:
+      operationId: getPredictionAccuracy
+      tags: [analytics]
+      summary: Get AI model prediction accuracy stats
+      responses:
+        "200":
+          description: Accuracy statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccuracyStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +152,245 @@ components:
       required:
         - status
 
+    RoutePrediction:
+      type: object
+      properties:
+        routeId:
+          type: string
+        routeName:
+          type: string
+        busNumber:
+          type: string
+        currentStop:
+          type: string
+        nextStop:
+          type: string
+        scheduledArrival:
+          type: string
+        predictedArrival:
+          type: string
+        delayMinutes:
+          type: number
+        confidencePercent:
+          type: number
+        status:
+          type: string
+          enum: [on-time, delayed, critical, early]
+        passengers:
+          type: number
+        occupancyPercent:
+          type: number
+      required:
+        - routeId
+        - routeName
+        - busNumber
+        - currentStop
+        - nextStop
+        - scheduledArrival
+        - predictedArrival
+        - delayMinutes
+        - confidencePercent
+        - status
+        - passengers
+        - occupancyPercent
+
+    PredictionSummary:
+      type: object
+      properties:
+        totalRoutes:
+          type: number
+        activeRoutes:
+          type: number
+        onTimePercent:
+          type: number
+        avgDelayMinutes:
+          type: number
+        criticalAlerts:
+          type: number
+        predictionAccuracy:
+          type: number
+        systemStatus:
+          type: string
+          enum: [active, predicting, warning, critical]
+        lastUpdated:
+          type: string
+      required:
+        - totalRoutes
+        - activeRoutes
+        - onTimePercent
+        - avgDelayMinutes
+        - criticalAlerts
+        - predictionAccuracy
+        - systemStatus
+        - lastUpdated
+
+    TimelinePoint:
+      type: object
+      properties:
+        timestamp:
+          type: string
+        actual:
+          type: number
+        predicted:
+          type: number
+        label:
+          type: string
+        isFuture:
+          type: boolean
+      required:
+        - timestamp
+        - actual
+        - predicted
+        - label
+        - isFuture
+
+    BusRoute:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        number:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        stops:
+          type: number
+        frequency:
+          type: number
+        isActive:
+          type: boolean
+      required:
+        - id
+        - name
+        - number
+        - origin
+        - destination
+        - stops
+        - frequency
+        - isActive
+
+    SmartAlert:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [delay, anomaly, early, critical, info]
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        routeId:
+          type: string
+        routeName:
+          type: string
+        message:
+          type: string
+        recommendation:
+          type: string
+        timestamp:
+          type: string
+        isRead:
+          type: boolean
+      required:
+        - id
+        - type
+        - severity
+        - routeId
+        - routeName
+        - message
+        - recommendation
+        - timestamp
+        - isRead
+
+    TrendData:
+      type: object
+      properties:
+        daily:
+          type: array
+          items:
+            $ref: "#/components/schemas/DailyTrend"
+        hourly:
+          type: array
+          items:
+            $ref: "#/components/schemas/HourlyTrend"
+      required:
+        - daily
+        - hourly
+
+    DailyTrend:
+      type: object
+      properties:
+        date:
+          type: string
+        avgDelay:
+          type: number
+        onTimePercent:
+          type: number
+        totalTrips:
+          type: number
+        accuracy:
+          type: number
+      required:
+        - date
+        - avgDelay
+        - onTimePercent
+        - totalTrips
+        - accuracy
+
+    HourlyTrend:
+      type: object
+      properties:
+        hour:
+          type: number
+        avgDelay:
+          type: number
+        onTimePercent:
+          type: number
+        label:
+          type: string
+      required:
+        - hour
+        - avgDelay
+        - onTimePercent
+        - label
+
+    AccuracyStats:
+      type: object
+      properties:
+        overall:
+          type: number
+        last7Days:
+          type: number
+        last30Days:
+          type: number
+        byRoute:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteAccuracy"
+      required:
+        - overall
+        - last7Days
+        - last30Days
+        - byRoute
+
+    RouteAccuracy:
+      type: object
+      properties:
+        routeId:
+          type: string
+        routeName:
+          type: string
+        accuracy:
+          type: number
+        totalPredictions:
+          type: number
+      required:
+        - routeId
+        - routeName
+        - accuracy
+        - totalPredictions

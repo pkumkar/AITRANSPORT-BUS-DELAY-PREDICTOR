@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For smooth layout transitions and polished animations"
+  "recharts": "For the real-time vs predicted and historical trend line/bar charts"
+  "date-fns": "For elegant date and time formatting"
+  "clsx": "For conditional class merging in reusable components"
+  "tailwind-merge": "For conflict-free Tailwind class overriding in components"
+
+images:
+  - path: "artifacts/transit-predictor/public/images/ai-core-bg.png"
+    description: "Futuristic dark abstract background with glowing electric blue and violet neon grid lines, subtle glassmorphism effect, and soft light leaks, ideal for a dashboard backdrop"
+    aspect_ratio: "16:9"
+  - path: "artifacts/transit-predictor/public/images/avatar.png"
+    description: "Cyberpunk stylized portrait avatar, neon cyan and magenta lighting, high quality, digital art"
+    aspect_ratio: "1:1"
+
+notes:
+  - Assuming API runs on /api as defined in the OpenAPI spec.
+  - Orval React Query hooks are used directly from the generated path.

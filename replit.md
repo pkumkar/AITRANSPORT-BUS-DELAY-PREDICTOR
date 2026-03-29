@@ -1,3 +1,9 @@
+# AI Transit Delay Predictor — NEXUS CORE
+
+## Overview
+
+A futuristic AI-powered public transport delay predictor dashboard for government buses. Features real-time predictions, historical analytics, smart alerts, and an interactive timeline with glassmorphism dark UI.
+
 # Workspace
 
 ## Overview

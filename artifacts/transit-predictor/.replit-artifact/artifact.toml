@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AI Transit Delay Predictor"
+version = "1.0.0"
+id = "artifacts/transit-predictor"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21812
+
+[services.development]
+run = "pnpm --filter @workspace/transit-predictor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/transit-predictor", "run", "build" ]
+publicDir = "artifacts/transit-predictor/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21812"
+BASE_PATH = "/"
