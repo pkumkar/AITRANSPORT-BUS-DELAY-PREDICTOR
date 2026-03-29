@@ -9,6 +9,7 @@ import Predictions from "@/pages/Predictions";
 import Analytics from "@/pages/Analytics";
 import Alerts from "@/pages/Alerts";
 import Profile from "@/pages/Profile";
+import MapView from "@/pages/MapView";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -28,6 +29,7 @@ function Router() {
         <Route path="/predictions" component={Predictions} />
         <Route path="/analytics" component={Analytics} />
         <Route path="/alerts" component={Alerts} />
+        <Route path="/map" component={MapView} />
         <Route path="/profile" component={Profile} />
         <Route component={NotFound} />
       </Switch>

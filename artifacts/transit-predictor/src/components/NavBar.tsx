@@ -1,10 +1,11 @@
 import { Link, useLocation } from "wouter";
-import { Activity, LayoutDashboard, LineChart, Bell, UserCircle2 } from "lucide-react";
+import { Activity, LayoutDashboard, LineChart, Bell, UserCircle2, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/predictions", label: "Live", icon: Activity },
+  { href: "/map", label: "Map", icon: Map },
   { href: "/analytics", label: "Trends", icon: LineChart },
   { href: "/alerts", label: "Alerts", icon: Bell },
   { href: "/profile", label: "Profile", icon: UserCircle2 },
